@@ -21,7 +21,7 @@ def snippets(value, arg=50):
 def upper(value:str):
     return value.upper()
 
-@register.inclusion_tag("popularposts.html")
-def popularposts(arg=2):
-    posts = Post.objects.filter(status=1).order_by('published_date')[:arg]
+@register.inclusion_tag("blog/blog-popular-posts.html")
+def latestposts(arg=2):
+    posts = Post.objects.filter(status=1).order_by('-published_date')[:arg]
     return {'posts' : posts}
