@@ -13,3 +13,15 @@ def posts():
     posts = Post.objects.filter(status=1)
     return posts
     
+@register.filter
+def snippets(value, arg=50):
+    return value[:arg] + "..."
+
+@register.filter
+def upper(value:str):
+    return value.upper()
+
+@register.inclusion_tag("popularposts.html")
+def popularposts(arg=2):
+    posts = Post.objects.filter(status=1).order_by('published_date')[:arg]
+    return {'posts' : posts}

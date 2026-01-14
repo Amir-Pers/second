@@ -8,10 +8,7 @@
 </head>
 <body>
     <h1>testing page</h1>
-    {% posts as totalpost %}
-    {% for post in totalpost %}
-    <p>{{post}}</p>
-    {% endfor %}
+    {% popularposts 3 %}
     
 
 
