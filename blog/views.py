@@ -20,6 +20,13 @@ def blog_single(request, pid):
 def test(request):
     return render (request, 'test.html')
 
+def blog_search(request):
+    posts = Post.objects.filter(status=True)
+    if request.method == "GET":
+        posts = posts.filter(content__contains=request.GET.get('s'))
+    context = {'posts' : posts}
+    return render (request, 'blog/blog-home.html', context)
+
 
 
 
