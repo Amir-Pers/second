@@ -225,20 +225,16 @@
 			</div>
 			<div class="col-lg-4 sidebar-widgets">
 				<div class="widget-wrap">
-					<div class="single-sidebar-widget search-widget">
-						<form class="search-form" action="#">
-							<input placeholder="Search Posts" name="search" type="text" onfocus="this.placeholder = ''"
-								onblur="this.placeholder = 'Search Posts'">
-							<button type="submit"><i class="fa fa-search"></i></button>
-						</form>
-					</div>
+					
+					{% include "blog/blog-search.html" %}
+
 					{% include "blog/blog-writer.html" %}
 
 					{% latestposts 3 %}
 
 					{% include 'blog/blog-ads.html' %}
 
-					{% include 'blog/blog-post-categories.html' %}
+					<!-- {% postcategories %} -->
 					
 					{% include 'blog/blog-newsletter.html' %}
 

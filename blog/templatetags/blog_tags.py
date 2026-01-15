@@ -1,17 +1,17 @@
 from django import template
-from blog.models import Post
+from blog.models import Post, Category
 
 register = template.Library()
 
-@register.simple_tag(name="totalpost")
-def function():
-    post_count = Post.objects.filter(status=1).count()
-    return post_count
+# @register.simple_tag(name="totalpost")
+# def function():
+#     post_count = Post.objects.filter(status=1).count()
+#     return post_count
 
-@register.simple_tag()
-def posts():
-    posts = Post.objects.filter(status=1)
-    return posts
+# @register.simple_tag()
+# def posts():
+#     posts = Post.objects.filter(status=1)
+#     return posts
     
 @register.filter
 def snippets(value, arg=50):
@@ -25,3 +25,12 @@ def upper(value:str):
 def latestposts(arg=2):
     posts = Post.objects.filter(status=1).order_by('-published_date')[:arg]
     return {'posts' : posts}
+
+@register.inclusion_tag("blog/blog-post-categories.html")
+def postcategories():
+    categories = Category.objects.all()
+    posts = Post.objects.filter(status=1)
+    cat_dict = {}
+    for cat in categories:
+        cat_dict[cat] = posts.filter(category=cat).count()
+    return {'cats' : cat_dict}
