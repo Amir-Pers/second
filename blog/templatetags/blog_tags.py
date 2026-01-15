@@ -34,3 +34,5 @@ def postcategories():
     for cat in categories:
         cat_dict[cat] = posts.filter(category=cat).count()
     return {'cats' : cat_dict}
+
+
