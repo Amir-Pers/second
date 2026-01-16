@@ -8,11 +8,13 @@
 </head>
 <body>
     <h1>testing page</h1>
-    {% popularposts 3 %}
-    
-
-
- 
-
+    <form action="{% url 'website:test' %}" method="post">
+        {% csrf_token %}
+        <!-- <label for=>name:</label>
+        <input type="text" name="name"> -->
+        
+        {{ form.as_p }}
+        <button type="submit">submit</button>
+    </form>
 </body>
 </html>
