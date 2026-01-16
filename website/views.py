@@ -10,8 +10,16 @@ def index_view(request):
 def about_view(request):
     return render (request, 'website/about.html')
 
+
 def contact_view(request):
-    return render (request, 'website/contact.html')
+    if request.method == "POST":
+        form = CantactForm(request.POST)
+        if form.is_valid():
+            form.save()
+
+    form = CantactForm()
+    return render (request, 'website/contact.html', {'form' : form})
+
 
 def test_view(request):
     if request.method == "POST":

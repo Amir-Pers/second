@@ -55,7 +55,8 @@
 				</div>
 			</div>
 			<div class="col-lg-8">
-				<form class="form-area contact-form text-right" id="myForm" action="mail.php" method="post">
+				<form class="form-area contact-form text-right" action="{% url 'website:contact' %}" method="post">
+					{% csrf_token %}
 					<div class="row">
 						<div class="col-lg-6 form-group">
 							<input name="name" placeholder="Enter your name" onfocus="this.placeholder = ''"
@@ -78,7 +79,7 @@
 						</div>
 						<div class="col-lg-12">
 							<div class="alert-msg" style="text-align: left;"></div>
-							<button class="genric-btn primary" style="float: right;">Send Message</button>
+							<button class="genric-btn primary" style="float: right;" type="submit">Send Message</button>
 						</div>
 					</div>
 				</form>
