@@ -11,7 +11,8 @@
 					Contact Us
 				</h1>
 				<p class="text-white link-nav"><a href="index.html">Home </a> <span class="lnr lnr-arrow-right"></span>
-					<a href="contact.html"> Contact Us</a></p>
+					<a href="contact.html"> Contact Us</a>
+				</p>
 			</div>
 		</div>
 	</div>
@@ -84,6 +85,34 @@
 					</div>
 				</form>
 			</div>
+			
+			{% if messages %}
+			{% for message in messages %}
+			<div class="alert {% if message.tags %} alert-{{ message.tags }} {% endif %}">
+				{{ message|safe }}
+			</div>
+			{% endfor %}
+			{% endif %}
+
+			{% if form.errors %}
+				<div class="alert alert-error">
+					<h4>please fix the following errors</h4>
+					<ul>
+						{% for field in form %}
+							{% if field.errors %}
+								{% for error in field.errors %}
+									<li><a href="#id_{{ field.name }}" class="error"> {{ error|escape }}</a></li>
+								{% endfor %}
+							{% endif %}
+						{% endfor %}
+					</ul>
+					{% if form.non_field_error %}
+						{{form.non_field_error }}
+					{% endif %}
+				</div>
+			{% endif %} 
+
+
 		</div>
 	</div>
 </section>

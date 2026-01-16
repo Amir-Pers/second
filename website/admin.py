@@ -1,5 +1,5 @@
 from django.contrib import admin
-from website.models import Contact
+from website.models import Contact, Newsletter
 
 class ContactAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_date'
@@ -7,4 +7,9 @@ class ContactAdmin(admin.ModelAdmin):
     list_filter = ('email',)
     search_fields = ['name', 'message']
 
+class NewletterAdmin(admin.ModelAdmin):
+    date_hierarchy = 'created_date'
+    list_display = ('email', 'created_date')
+
 admin.site.register(Contact, ContactAdmin)
+admin.site.register(Newsletter, NewletterAdmin)
