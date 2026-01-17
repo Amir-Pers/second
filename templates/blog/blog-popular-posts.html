@@ -1,4 +1,5 @@
 {% load static %}
+{% load humanize %}
 <div class="single-sidebar-widget popular-post-widget">
     <h4 class="popular-title">Latest Posts</h4>
     <div class="popular-post-list">
@@ -12,6 +13,9 @@
                     <h6>{{post.title}}</h6>
                 </a>
                 <p>{{post.published_date|date:"d M Y"}}</p>
+                <p>{{post.published_date|naturalday}}</p>
+                <p>{{post.published_date|naturaltime}}</p>
+
             </div>
         </div>
         {% endfor %}
