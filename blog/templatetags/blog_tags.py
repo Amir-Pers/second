@@ -1,5 +1,5 @@
 from django import template
-from blog.models import Post, Category
+from blog.models import Post, Category, Comment
 
 register = template.Library()
 
@@ -34,5 +34,10 @@ def postcategories():
     for cat in categories:
         cat_dict[cat] = posts.filter(category=cat).count()
     return {'cats' : cat_dict}
+
+@register.simple_tag(name='comments_count')
+def function(pid):
+    count = Comment.objects.filter(post=pid, approved=True).count()
+    return count
 
 
