@@ -4,6 +4,7 @@ from blog.models import Post, Comment
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from blog.forms import CommentForm
 from django.contrib import messages
+from django.urls import reverse
 
 def blog_view(request, **kwargs):
     posts = Post.objects.filter(status=True)
@@ -38,10 +39,14 @@ def blog_single(request, pid):
 
     posts = Post.objects.filter(status=1)
     post = get_object_or_404(posts, pk=pid)
-    comments = Comment.objects.filter(post=post.id, approved=True)
-    form = CommentForm()
-    context = {"post" : post, 'comments' : comments, 'form': form}
-    return render (request, 'blog/blog-single.html', context)
+    if (not post.login_require) or (request.user.is_authenticated and post.login_require) :
+        comments = Comment.objects.filter(post=post.id, approved=True)
+        form = CommentForm()
+        context = {"post" : post, 'comments' : comments, 'form': form}
+        return render (request, 'blog/blog-single.html', context)
+    else:   
+        return HttpResponseRedirect(reverse('accounts:login'))
+
 
 def test(request):
     return render (request, 'test.html')

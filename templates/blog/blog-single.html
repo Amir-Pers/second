@@ -45,8 +45,7 @@
 							<p class="user-name col-lg-12 col-md-12 col-6"><a href="#">{{post.author.get_full_name}}</a>
 								<span class="lnr lnr-user"></span>
 							</p>
-							<p class="date col-lg-12 col-md-12 col-6"><a href="#">{{post.published_date|date:"d M
-									Y"}}</a> <span class="lnr lnr-calendar-full"></span></p>
+							<p class="date col-lg-12 col-md-12 col-6"><a href="#">{{post.published_date|date:"d M Y"}}</a> <span class="lnr lnr-calendar-full"></span></p>
 							<p class="view col-lg-12 col-md-12 col-6"><a href="#">{{post.counted_views}} Views</a> <span
 									class="lnr lnr-eye"></span></p>
 							<p class="comments col-lg-12 col-md-12 col-6"><a href="#">{{comments|length}} Comments</a>
@@ -135,6 +134,12 @@
 						{% csrf_token %}
 						<!-- {{form.as_p}} -->
 						<input type="hidden" name="post" id="" value="{{ post.id }}">
+						{% if request.user.is_authenticated %}
+						<div class="form-group form-inline">
+							<input type="hidden" name="name" id="" value="{{ request.user.first_name }}">
+							<input type="hidden" name="email" id="" value="{{ request.user.email }}">
+						</div>
+						{% else %}
 						<div class="form-group form-inline">
 							<div class="form-group col-lg-6 col-md-12 name">
 								<input type="text" class="form-control" name="name" placeholder="Enter Name"
@@ -145,6 +150,7 @@
 									onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'">
 							</div>
 						</div>
+						{% endif %}
 						<div class="form-group">
 							<input type="text" class="form-control" name="subject" placeholder="Subject"
 								onfocus="this.placeholder = ''" onblur="this.placeholder = 'Subject'">
