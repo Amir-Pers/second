@@ -1,11 +1,41 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Signup</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/signin.css' %}">
+
 </head>
-<body>
-    <h1>signup</h1>
+
+<body class="text-center">
+    <div width="50" height="50">
+        <form method="post" action="{% url 'accounts:signup' %}" class="form-signin">
+        {% csrf_token %}
+        <img class="mb-4" src="" alt="" width="72" height="72">
+        <h1 class="h3 mb-3 font-weight-normal">Please Sign up</h1>
+
+        <label for="inputEmail" class="se-only">Username</label>
+        <input type="text" name="username" class='form-control' placeholder="Username" required autofocus>
+        <label for="inputPassword" class="se-only">Password</label>
+        <input type="password" name="password1" class="form-control" placeholder="Password" required autofocus>
+        <label for="inputPassword" class="se-only">Confirm Password</label>
+        <input type="password" name="password2" class="form-control" placeholder="Confirm Password" required autofocus>
+        
+
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" value="remember-me"> Remember me
+            </label>
+        </div>
+        <button class="btn btn-lg btn-primary btn-block" type="submit">Sign up</button>
+        <p class="mt-5 mb-3 text-muted"> 2025-2026</p>
+    </form>
+    </div>
 </body>
 </html>
