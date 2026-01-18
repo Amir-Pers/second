@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def login_view(request):
@@ -22,8 +22,10 @@ def login_view(request):
     context = {'form' : form }
     return render(request, 'accounts/login.html',context)
 
-# def logout_view(request):
-#     return 
+@login_required
+def logout_view(request):
+    logout(request)
+    return redirect('/')
 
 def signup_view(request):
     return render(request, 'accounts/signup.html')
