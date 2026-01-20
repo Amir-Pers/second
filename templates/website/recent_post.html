@@ -16,7 +16,7 @@
                 {% for post in posts %}
                 <div class="single-recent-blog-post item">
                     <div class="thumb">
-                        <img class="img-fluid" src="{% static 'img/b1.jpg' %}" alt="">
+                        <img class="img-fluid post-my-image" src="{{ post.image.url }}" alt="">
                     </div>
                     <div class="details">
                         <div class="tags">
@@ -32,7 +32,7 @@
                             <h4 class="title">{{ post.title }}</h4>
                         </a>
                         <p>
-                            {{ post.content }}
+                            {{ post.content|truncatechars:100 }}
                         </p>
                         <h6 class="date">{{post.published_date|date:"d M Y"}}</h6>
                     </div>

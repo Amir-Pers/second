@@ -1,7 +1,7 @@
 {% load static %}
 <div class="single-sidebar-widget user-info-widget">
 	<img src="{% static 'img/blog/user-info.png' %}" alt="">
-	<a href="#">
+	<a href="{% url 'blog:author' author_username='admin' %}">
 		<h4>Amirhosein Mousavi</h4>
 	</a>
 	<p>
