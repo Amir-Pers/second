@@ -5,6 +5,7 @@ from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from blog.forms import CommentForm
 from django.contrib import messages
 from django.urls import reverse
+from django.db.models import F
 
 def blog_view(request, **kwargs):
     posts = Post.objects.filter(status=True)
@@ -37,8 +38,14 @@ def blog_single(request, pid):
             messages.add_message(request, messages.ERROR, 'Your comment didnt submited')
             return HttpResponseRedirect(f"/blog/{pid}")
 
-    posts = Post.objects.filter(status=1)
+    posts = Post.objects.filter(status=True)
     post = get_object_or_404(posts, pk=pid)
+    session_key = f'post_viewed_{post.pk}'
+    if not request.session.get(session_key, False):
+        Post.objects.filter(pk=post.pk).update(counted_views=F('counted_views') + 1)
+        request.session[session_key] = True
+    post.refresh_from_db()
+    
     if (not post.login_require) or (request.user.is_authenticated and post.login_require) :
         comments = Comment.objects.filter(post=post.id, approved=True)
         form = CommentForm()
