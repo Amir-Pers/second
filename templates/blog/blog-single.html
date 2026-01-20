@@ -48,8 +48,8 @@
 							<p class="user-name col-lg-12 col-md-12 col-6"><a href="#">{{post.author.get_full_name}}</a>
 								<span class="lnr lnr-user"></span>
 							</p>
-							<p class="date col-lg-12 col-md-12 col-6"><a href="#">{{post.published_date|date:"d M
-									Y"}}</a> <span class="lnr lnr-calendar-full"></span></p>
+							<p class="date col-lg-12 col-md-12 col-6"><a href="#">{{post.published_date|date:"d M Y"}}</a>
+								<span class="lnr lnr-calendar-full"></span></p>
 							<p class="view col-lg-12 col-md-12 col-6"><a href="#">{{post.counted_views}} Views</a> <span
 									class="lnr lnr-eye"></span></p>
 							<p class="comments col-lg-12 col-md-12 col-6"><a href="#">{{comments|length}} Comments</a>
@@ -73,36 +73,40 @@
 				</div>
 				<div class="navigation-area">
 					<div class="row">
+						{% if previous_post %}
 						<div
 							class="col-lg-6 col-md-6 col-12 nav-left flex-row d-flex justify-content-start align-items-center">
-							<div class="thumb">
-								<a href="#"><img class="img-fluid" src="{% static 'img/blog/prev.jpg' %}" alt=""></a>
+							<div class="thumb my-thumb-img">
+								<a href="{% url 'blog:single' pid=previous_post.id %}"><img class="img-fluid" src="{{ previous_post.image.url }}" alt="{% static 'img/blog/prev.jpg' %}"></a>
 							</div>
 							<div class="arrow">
-								<a href="#"><span class="lnr text-white lnr-arrow-left"></span></a>
+								<a href="{% url 'blog:single' pid=previous_post.id %}"><span class="lnr text-white lnr-arrow-left"></span></a>
 							</div>
 							<div class="detials">
 								<p>Prev Post</p>
-								<a href="#">
-									<h4>Space The Final Frontier</h4>
+								<a href="{% url 'blog:single' pid=previous_post.id %}">
+									<h4>{{ previous_post.title }}</h4>
 								</a>
 							</div>
 						</div>
+						{% endif %}
+						{% if next_post %}
 						<div
 							class="col-lg-6 col-md-6 col-12 nav-right flex-row d-flex justify-content-end align-items-center">
 							<div class="detials">
 								<p>Next Post</p>
-								<a href="#">
-									<h4>Telescopes 101</h4>
+								<a href="{% url 'blog:single' pid=next_post.id %}">
+									<h4>{{ next_post.title }}</h4>
 								</a>
 							</div>
 							<div class="arrow">
-								<a href="#"><span class="lnr text-white lnr-arrow-right"></span></a>
+								<a href="{% url 'blog:single' pid=next_post.id %}"><span class="lnr text-white lnr-arrow-right"></span></a>
 							</div>
-							<div class="thumb">
-								<a href="#"><img class="img-fluid" src="{% static 'img/blog/next.jpg' %}" alt=""></a>
+							<div class="thumb my-thumb-img">
+								<a href="{% url 'blog:single' pid=next_post.id %}"><img class="img-fluid" src="{{ next_post.image.url }}" alt="{% static 'img/blog/next.jpg' %}"></a>
 							</div>
 						</div>
+						{% endif %}
 					</div>
 				</div>
 				<div class="comments-area">

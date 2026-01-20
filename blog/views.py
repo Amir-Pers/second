@@ -45,11 +45,21 @@ def blog_single(request, pid):
         Post.objects.filter(pk=post.pk).update(counted_views=F('counted_views') + 1)
         request.session[session_key] = True
     post.refresh_from_db()
+
+    previous_post = posts.filter(published_date__lt=post.published_date).order_by('-published_date').first()
+    next_post = posts.filter(published_date__gt=post.published_date).order_by('published_date').first()
     
     if (not post.login_require) or (request.user.is_authenticated and post.login_require) :
         comments = Comment.objects.filter(post=post.id, approved=True)
         form = CommentForm()
-        context = {"post" : post, 'comments' : comments, 'form': form}
+        context = {
+            "post" : post,
+            'comments' : comments, 
+            'form': form,
+            'previous_post' : previous_post,
+            'next_post' : next_post,
+        }
+        
         return render (request, 'blog/blog-single.html', context)
     else:   
         return HttpResponseRedirect(reverse('accounts:login'))
