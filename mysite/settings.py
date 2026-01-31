@@ -38,10 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-
     'django.contrib.humanize',
     'django.contrib.sites',
     'django.contrib.sitemaps',
+    'robots',
 
 
     'website.apps.WebsiteConfig',
@@ -49,7 +49,15 @@ INSTALLED_APPS = [
     'accounts',
 ]
 
+
+# sites framework
 SITE_ID = 2
+
+#robots
+ROBOTS_USE_HOST = False
+ROBOTS_USE_SITEMAP = True
+
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
